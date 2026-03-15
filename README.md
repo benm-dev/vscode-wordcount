@@ -1,15 +1,44 @@
-# VSCode - WordCount README
- 
-This is a simple extension that illustrates a number of concepts when it comes to writing extensions for VS Code.  
+# Word Count
 
-* Activation on a file type open
-* Contributing to the status bar
-* Subscribing to update events
-* Adding a test to your extension
-* Marking up the `package.json` so the gallery looks good
+`Word Count` is a lightweight VS Code extension that keeps a live word and
+character count for the active Markdown editor in the status bar.
 
-## Functionality
+![Word Count in the status bar](images/wordcount.gif)
 
-It's pretty simple open up a `Markdown` file and the status bar will have an auto-updating wordcount in it...
+## What it does
 
-![Word Count in status bar](images/wordcount.gif)
+- Activates only for Markdown files
+- Shows both word and character counts in the status bar
+- Updates as you edit, switch editors, or move between Markdown and non-Markdown files
+- Hides the status bar item when the active editor is not Markdown
+
+## Development
+
+1. Install dependencies with `npm install`.
+2. Compile the extension with `npm run compile`.
+3. Press `F5` in VS Code to launch an Extension Development Host.
+
+Useful scripts:
+
+- `npm run watch` — recompile on file changes
+- `npm run lint` — run ESLint
+- `npm run format` — apply Prettier formatting
+- `npm test` — run the extension test suite
+
+## Testing
+
+The test suite uses `@vscode/test-electron` and covers both the pure counting
+helpers and the Markdown-aware status bar behavior.
+
+## Packaging
+
+To build a `.vsix` package locally, run `npx @vscode/vsce package` from the
+repository root.
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for the vulnerability reporting process.
+
+## License
+
+[MIT](LICENSE.txt)

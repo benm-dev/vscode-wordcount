@@ -1,38 +1,67 @@
 {
-	"name": "wordcount",
-	"displayName": "Word Count",
-	"version": "0.1.0",
-	"publisher": "ms-vscode",
-	"description": "Markdown Word Count Example - a status bar contribution that reports out the number of words in a Markdown document as you interact with it.",
-	"author": {
-		"name": "seanmcbreen"
-	},
-	"categories": [
-		"Other"
-	],
-	"license": "SEE LICENSE IN LICENSE.txt",
-	"icon": "images/icon.png",
-	"galleryBanner": {
-		"color": "#C80000",
-		"theme": "dark"
-	},
-	"activationEvents": [
-		"onLanguage:markdown"
-	],
-	"repository": {
-		"type": "git",
-		"url": "https://github.com/Microsoft/vscode-wordcount.git"
-	},
-	"engines": {
-		"vscode": "0.10.x"
-	},
-	"main": "./out/extension",
-	"scripts": {
-		"vscode:prepublish": "node ./node_modules/vscode/bin/compile",
-		"compile": "node ./node_modules/vscode/bin/compile -watch -p ./"
-	},
-	"devDependencies": {
-		"vscode": "0.10.x",
-		"typescript": "^1.6.2"
-	}
+  "name": "wordcount",
+  "displayName": "Word Count",
+  "version": "1.0.0",
+  "publisher": "benm-dev",
+  "description": "Live word and character counts for the active Markdown editor.",
+  "author": {
+    "name": "benm-dev",
+    "url": "https://github.com/benm-dev"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "word count",
+    "character count",
+    "status bar",
+    "productivity"
+  ],
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#C80000",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/benm-dev/vscode-wordcount.git"
+  },
+  "homepage": "https://github.com/benm-dev/vscode-wordcount#readme",
+  "bugs": {
+    "url": "https://github.com/benm-dev/vscode-wordcount/issues"
+  },
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+  "main": "./out/extension",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc --watch -p ./",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "pretest": "npm run compile",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/mocha": "^10.0.0",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.110.0",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^10.0.3",
+    "eslint-config-prettier": "^10.1.8",
+    "glob": "^13.0.6",
+    "globals": "^17.4.0",
+    "mocha": "^11.7.5",
+    "prettier": "^3.8.1",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.57.0"
+  }
 }

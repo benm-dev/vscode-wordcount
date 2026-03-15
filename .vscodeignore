@@ -1,9 +1,13 @@
 .vscode/**
-typings/**
+.github/**
 out/test/**
 test/**
 **/*.ts
 **/*.map
+.editorconfig
+.prettier*
+eslint.config.mjs
 .gitignore
+.vscodeignore
+package-lock.json
 tsconfig.json
-vsc-extension-quickstart.md
